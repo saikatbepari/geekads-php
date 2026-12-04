@@ -1,0 +1,52 @@
+{
+    "name": "threegeeks/geekads-php",
+    "description": "PHP SDK for the GeekAds WhatsApp API: template and text messages, one-time codes, contacts, webhooks and the partner API.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "whatsapp",
+        "whatsapp-business",
+        "cloud-api",
+        "otp",
+        "geekads",
+        "sms"
+    ],
+    "homepage": "https://ads.3geeks.in",
+    "authors": [
+        {
+            "name": "Three Geeks Websolution",
+            "homepage": "https://3geeks.in"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/saikatbepari/geekads-php/issues",
+        "source": "https://github.com/saikatbepari/geekads-php",
+        "docs": "https://github.com/saikatbepari/geekads-php#readme"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "psr/http-client": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GeekAds\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GeekAds\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
