@@ -19,12 +19,13 @@ final class WebhookEndpoints
      * Register an https endpoint. The returned `secret` is shown once: store it to verify deliveries.
      *
      * @param  list<string>  $events  default: all
+     * @param  bool  $onlyThisKey  message events only for messages sent with this API key, and replies to them
      * @return array{id: int, url: string, events: list<string>, active: bool, secret: string}
      */
-    public function create(string $url, array $events = ['*']): array
+    public function create(string $url, array $events = ['*'], bool $onlyThisKey = false): array
     {
         /** @var array{id: int, url: string, events: list<string>, active: bool, secret: string} */
-        return $this->transport->request('POST', 'webhooks', ['url' => $url, 'events' => $events])['data'];
+        return $this->transport->request('POST', 'webhooks', ['url' => $url, 'events' => $events, ...($onlyThisKey ? ['only_this_key' => true] : [])])['data'];
     }
 
     /** @return list<array<string, mixed>> */

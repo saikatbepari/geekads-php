@@ -85,6 +85,18 @@ final class GeekAdsTest extends TestCase
         ], $this->sentJson());
     }
 
+    public function test_sends_media_with_metadata_and_registers_a_webhook_for_this_key_only(): void
+    {
+        $client = $this->client(self::json(201, ['data' => ['id' => 8]]), self::json(201, ['data' => ['id' => 1, 'secret' => 'whsec_1']]));
+
+        $client->messages()->media('919876543210', 'https://example.com/q.pdf', 'Quote.pdf', idempotencyKey: 'q-1', metadata: ['entity_id' => 678]);
+        $client->webhooks()->create('https://example.com/hook', onlyThisKey: true);
+
+        self::assertSame('q-1', $this->sent()->getHeaderLine('Idempotency-Key'));
+        self::assertSame(['to' => '919876543210', 'url' => 'https://example.com/q.pdf', 'filename' => 'Quote.pdf', 'metadata' => ['entity_id' => 678]], $this->sentJson());
+        self::assertTrue($this->sentJson(1)['only_this_key']);
+    }
+
     public function test_retries_rate_limits_and_server_errors_with_the_same_idempotency_key(): void
     {
         $client = $this->client(

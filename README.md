@@ -35,10 +35,13 @@ $geekads->messages()->template('919876543210', 'diwali_offer', 'en', bodyParams:
 // Free-form text, only within 24 hours of the customer's last message
 $geekads->messages()->text('919876543210', 'Your table is ready!', buttons: [['id' => 'coming', 'title' => 'On my way']]);
 
+// A file from a public https URL, also only within 24 hours
+$geekads->messages()->media('919876543210', 'https://example.com/quote.pdf', 'Quote.pdf', caption: 'Your quotation', metadata: ['quote_id' => 678]);
+
 $geekads->messages()->find($message['id']);
 ```
 
-**Safe retries:** every template send carries an idempotency key, so the SDK's automatic retries (rate limits, server errors) never send a message twice. Pass your own key, such as `idempotencyKey: "order-{$id}-shipped"`, to stay safe across your own retries too.
+**Safe retries:** every template, text and media send carries an idempotency key, so the SDK's automatic retries (rate limits, server errors) never send a message twice. Pass your own key, such as `idempotencyKey: "order-{$id}-shipped"`, to stay safe across your own retries too.
 
 ## One-time codes
 You need an approved **authentication** template with a "Copy code" button.
